@@ -191,7 +191,9 @@ Visto no espectrograma: todas as refs têm **dezenas de transientes** (efeitos) 
 
 ---
 
-## 10. Os 15 estilos do catálogo
+## 10. Estilos do pacote (códigos internos)
+
+A galeria mostra só 6 (1=11, 2=14, 3=12, 4=15, 5=13, 6=01; ver `_catalogo` em temas.json). A tabela abaixo usa os códigos internos.
 
 | # | Estilo | Paleta (fundo · acento) | Fontes | Quando usar |
 |---|---|---|---|---|

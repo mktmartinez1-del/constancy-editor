@@ -6,6 +6,7 @@ if (-not (Tem winget)) { Write-Host "Falta o winget (Instalador de Aplicativos).
 if (-not (Tem node))    { winget install -e --id OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements }
 if (-not (Tem ffmpeg))  { winget install -e --id Gyan.FFmpeg --accept-package-agreements --accept-source-agreements }
 if (-not (Tem python))  { winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements }
+if (-not (Tem yt-dlp))  { winget install -e --id yt-dlp.yt-dlp --accept-package-agreements --accept-source-agreements }
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 npx --yes hyperframes@0.9.81 browser ensure
 npx --yes hyperframes@0.9.81 models install parakeet

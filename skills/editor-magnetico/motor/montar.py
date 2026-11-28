@@ -12,7 +12,8 @@ edl.json:
   ],
   "cortar_pausas": 0.35,          # opcional: se "segmentos" faltar, corta silêncios > X s da mídia "principal"
   "remover": [[31.2, 33.0]],      # opcional, junto com cortar_pausas: trechos (tempo da principal) para tirar (erros, repetições)
-  "locucao": "locucao"            # opcional: troca o áudio inteiro por essa mídia (Storytelling narrado)
+  "locucao": "locucao",           # opcional: troca o áudio inteiro por essa mídia (Storytelling narrado)
+  "velocidade": 1.1               # opcional: acelera o vídeo final (1.0 a 1.3; voz sem mudar o tom). Não use com "locucao".
 }
 Sem edl.json: usa a mídia "principal" inteira, sem cortes (vídeo já editado).
 """
@@ -87,7 +88,16 @@ def main():
                         words_out.append({**w, "start": round(w["start"] - a0 + t_out, 3), "end": round(min(w["end"], a1) - a0 + t_out, 3)})
         t_out += d
     n = len(segs)
-    fc.append("".join(f"[v{j}][a{j}]" for j in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
+    vel = float(edl.get("velocidade", 1) or 1)
+    if not 0.8 <= vel <= 1.5: raise SystemExit("velocidade fora do intervalo 0,8–1,5")
+    if vel != 1 and edl.get("locucao"): raise SystemExit("velocidade não combina com locucao")
+    if vel != 1:
+        fc.append("".join(f"[v{j}][a{j}]" for j in range(n)) + f"concat=n={n}:v=1:a=1[v0][a0]")
+        fc.append(f"[v0]setpts=PTS/{vel},fps=30[v];[a0]atempo={vel}[a]")
+        words_out = [{**w, "start": round(w["start"] / vel, 3), "end": round(w["end"] / vel, 3)} for w in words_out]
+        t_out /= vel
+    else:
+        fc.append("".join(f"[v{j}][a{j}]" for j in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
     dst_v = os.path.join(pasta, "assets", "video", "fala.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-crf", "16", "-preset", "fast", "-c:a", "aac", "-b:a", "192k", dst_v], check=True)
@@ -101,8 +111,8 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", dst_v, "-vn", "-ac", "2", "-ar", "48000", voz], check=True)
     json.dump({"words": words_out}, open(os.path.join(pasta, "assets", "transcript.json"), "w"), ensure_ascii=False)
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst_v], capture_output=True, text=True).stdout)
-    json.dump({"duracao": real, "segmentos": segs, "duracao_audio": t_out}, open(os.path.join(pasta, "assets", "fala.json"), "w"), indent=2)
-    print(f"ok: fala.mp4 {real:.2f}s · {n} segmentos · {len(words_out)} palavras na linha do tempo final")
+    json.dump({"duracao": real, "segmentos": segs, "duracao_audio": t_out, "velocidade": vel}, open(os.path.join(pasta, "assets", "fala.json"), "w"), indent=2)
+    print(f"ok: fala.mp4 {real:.2f}s · velocidade {vel}x · {n} segmentos · {len(words_out)} palavras na linha do tempo final")
     linha, st = [], None
     for w in words_out:
         if st is None: st = w["start"]

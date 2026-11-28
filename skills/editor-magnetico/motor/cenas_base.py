@@ -16,7 +16,11 @@ TEMAS = {k: v for k, v in json.load(open(os.path.join(SKILL, "estilos", "temas.j
 GSAP = "https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"
 
 def tema(estilo):
-    t = dict(TEMAS[str(estilo).zfill(2)])
+    k = str(estilo).zfill(2)
+    proj = os.path.join(os.getcwd(), "temas.json")   # tema próprio do projeto (estilo pela referência da pessoa)
+    if k not in TEMAS and os.path.exists(proj):
+        TEMAS.update({a: b for a, b in json.load(open(proj)).items() if not a.startswith("_")})
+    t = dict(TEMAS[k])
     t["id"] = str(estilo).zfill(2)
     return t
 
@@ -166,6 +170,11 @@ LEG_CSS = {
     "glow": """#root .lg span { display: inline-block; color: var(--ac2); font-size: 66px; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; text-transform: uppercase; text-shadow: 0 0 24px color-mix(in srgb, var(--ac) 60%, transparent), 0 4px 20px rgba(0,0,0,.6); white-space: nowrap; }
     #root .lg.split span { font-size: 52px; }
     #root .lg i { font-style: normal; opacity: .3; }""",
+    "palavra": """#root .lg span { display: inline-block; color: #fff; font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-shadow: 0 2px 14px rgba(0,0,0,.65); white-space: nowrap; }
+    #root .lg i { font-style: normal; opacity: .35; }""",
+    "serifa": """#root .lg span { display: inline-block; color: #f2f2f2; font-family: var(--serif); font-size: 60px; font-weight: 400; line-height: 1.1; text-shadow: 0 4px 20px rgba(0,0,0,.7); white-space: nowrap; }
+    #root .lg i { font-style: normal; opacity: .35; }
+""",
 }
 
 def _modo(t, segs):

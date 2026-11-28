@@ -17,6 +17,7 @@ Escreva `P/plano.json`: `{"formato":"03","estilo":"11","musica":"/caminho/ou nen
 ## 3. Montar (cortes)
 - Vídeo já editado pela pessoa: não precisa de `edl.json`.
 - Bruto com pausas: `{"cortar_pausas": 0.35, "remover": [[t0, t1]]}` (remova repetições/erros que você viu na transcrição).
+- Acelerar (escolha da pessoa): acrescente `"velocidade": 1.1` (ou 1.2). As palavras da transcrição já saem nos tempos acelerados.
 - Vários takes / React com pausa / Storytelling: `segmentos` explícitos (ver docstring de `montar.py`).
 ```
 python3 M/montar.py P

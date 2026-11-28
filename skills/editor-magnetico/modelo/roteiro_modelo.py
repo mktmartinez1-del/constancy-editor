@@ -7,7 +7,7 @@ import json, sys
 sys.path.insert(0, "%MOTOR%")
 from cenas_base import tema, escrever, palavras, dur_video, perfil, ranking
 
-T = tema("%ESTILO%")                  # estilo escolhido no catálogo (01–17)
+T = tema("%ESTILO%")                  # código interno do estilo (galeria 1–6 → _catalogo em temas.json)
 W = palavras()                        # palavras da fala na linha do tempo final (depois do montar.py)
 VDUR = dur_video()
 FIM = round(VDUR + 1.5, 2)            # +1,5 s para o encerramento (logo/@/CTA)

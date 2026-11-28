@@ -15,6 +15,7 @@ fi
 command -v node   >/dev/null 2>&1 || brew install node
 command -v ffmpeg >/dev/null 2>&1 || brew install ffmpeg
 command -v python3 >/dev/null 2>&1 || brew install python
+command -v yt-dlp  >/dev/null 2>&1 || brew install yt-dlp   # baixar vídeo de referência (Pinterest)
 echo "-- motor de vídeo (HyperFrames) e navegador de renderização"
 npx --yes hyperframes@0.9.81 browser ensure
 echo "-- modelo de transcrição em português (Parakeet, ~600 MB, só na primeira vez)"
