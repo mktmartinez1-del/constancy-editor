@@ -15,7 +15,8 @@
   "13": "24",
   "14": "25",
   "15": "26",
-  "16": "27"
+  "16": "27",
+  "17": "28"
  },
  "_catalogo_sobre": "Os 16 estilos mostrados ao aluno (número da galeria → código interno usado no plano.json e no preparar.py). Os outros continuam funcionando se alguém pedir pelo nome. Estilos 7–16: vocabulário em estilos/estilos-7-16.md.",
  "_sobre": "Tokens de cada estilo do catálogo. cenas_base.py transforma isso em variáveis CSS. sans/serif/display: fontes que o HyperFrames já traz (Inter, Montserrat, Oswald, League Gothic, Playfair Display...) ou Manrope/Instrument Serif (arquivos em assets/fonts).",
@@ -504,5 +505,23 @@
   "layout": "full",
   "amostra": "27-podcast-noir",
   "quando": "cortes de podcast e entrevista; fundo escuro com luz vermelha, letra fina elegante, palavra vermelha brilhando, círculo no rosto"
+ },
+ "28": {
+  "nome": "Letras Vermelhas",
+  "claro": false,
+  "fundo": "#120607",
+  "fundo2": "#2a0b0d",
+  "tinta": "#ffffff",
+  "sub": "#d9d9d9",
+  "acento": "#e3121b",
+  "acento2": "#ff6b8a",
+  "card": "#fbf8f3",
+  "sans": "Montserrat",
+  "serif": "Instrument Serif",
+  "display": "Montserrat",
+  "legenda": "solta",
+  "layout": "full",
+  "amostra": "28-letras-vermelhas",
+  "quando": "só tipografia sobre o vídeo, sem fundo artificial; bloco empilhado (linha branca pequena, palavra gigante vermelha com textura, palavra branca grossa), palavra atrás da cabeça e uma palavra por vez"
  }
 }

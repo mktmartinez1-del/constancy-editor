@@ -80,3 +80,14 @@ Em todos: uma ideia por tela, cada elemento no segundo exato da palavra, zonas s
 **B-roll:** fundo preto com grade escura e faixas diagonais vermelhas; cards de foto/vídeo arredondados; nome da pessoa em sans bold branca; "Qualidade" riscado → "Quantidade" com tarja vermelha; selo de seguidores estilo notificação (👤 1266); mosaico de imagens.
 **Movimento:** faixas vermelhas cortando a tela na troca; zoom lento no rosto.
 **Só texto:** só as cenas de grade + cards + tipografia.
+
+## 17 · Letras Vermelhas (28)
+**Clima:** direto, enérgico, "só letras"; funciona para qualquer fala para a câmera. **Sem fundo artificial:** o vídeo da pessoa fica na tela o tempo todo e só a tipografia muda.
+**Tipo:** Montserrat ExtraBold/Black (`@import` do Google Fonts no CSS da cena). Vermelho `#e3121b` com textura rosada dentro das letras (manchas `#ff6b8a` em `radial-gradient` + `background-clip: text`) e branco puro com sombra suave.
+**Bloco empilhado** (o coração do estilo): linha 1 pequena branca (≈64 px) → linha 2 **gigante vermelha** (até 200 px, minúscula; CAIXA ALTA nas palavras de ênfase) encavalada logo abaixo → linha 3 branca grossa (≈96 px) sobreposta à vermelha, alinhada à direita ou à esquerda. Cada palavra entra no segundo exato em que é falada.
+**Palavra atrás da cabeça:** cena `r` com o trecho do vídeo **nítido** de fundo (`ffmpeg -ss A -t D -i fala.mp4 bg_<id>.mp4`), a palavra vermelha e o `recorte(...)` por cima. Linha 1 acima da palavra; linha 3 no colo.
+**Uma palavra por vez:** fora dos blocos, palavras brancas (uma ou duas curtinhas) entram com pop no colo/peito, onde a roupa for escura; nada de legenda padrão (`inicio_legendas=999`).
+**Movimento:** linha 2 entra deslizando de lado com desfoque de movimento e leve esticada (alternando o lado a cada bloco) e cresce devagar; linha 3 com pop; saída com desfoque rápido. Zoom de ênfase (`PUNCH`) nas palavras gigantes.
+**Inserto:** 1 por vídeo no máximo: um documento/comprovante num quadro de filme 35 mm (perfurações) com carimbo vermelho inclinado batendo (ex.: "NÃO PRECISA").
+**Exemplo completo:** `exemplos/estilo-28.py` (as palavras ficam numa camada própria, `compositions/kin.html`, por cima das cenas).
+**Só texto:** palavras gigantes vermelhas e brancas sobre fundo escuro `#120607` ou sobre fotos da pessoa.

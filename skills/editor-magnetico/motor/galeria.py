@@ -3,7 +3,7 @@
 import html, json, os
 SK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TJ = json.load(open(os.path.join(SK, "estilos", "temas.json")))
-t = {n: TJ[k] for n, k in TJ["_catalogo"].items()}   # só os estilos do catálogo, numerados 1–16
+t = {n: TJ[k] for n, k in TJ["_catalogo"].items()}   # só os estilos do catálogo, numerados 1–N
 F = [("01","Dica de valor","Ensinar uma ação que o público consegue repetir","o vídeo falando"),
 ("02","Dor e solução","Dor, consequência e como o seu produto resolve","o vídeo + a ideia e o produto"),
 ("03","React","Reagir a um vídeo, pausar no detalhe e analisar","a reação + o vídeo-fonte + perfis citados"),
@@ -45,7 +45,7 @@ li{{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1
 li b{{font-size:22px;color:var(--ac);min-width:30px}}li h4{{margin:0 0 2px;font-size:17px}}li p{{margin:0;color:var(--sub);font-size:14px}}li p.m{{margin-top:6px;color:var(--ink);font-size:13px}}
 footer{{margin-top:48px;color:var(--sub);font-size:13px}}
 </style></head><body><main>
-<header><h1>Editor <em>Magnético</em></h1><p>Escolha um dos 16 estilos e responda no Claude com o número. Mandou vídeo gravado? O estilo entra em motion no meio da sua fala. Mandou só o texto? Sai um vídeo 100% motion. Depois vem o formato. O Claude edita o vídeo no seu computador.</p>
+<header><h1>Editor <em>Magnético</em></h1><p>Escolha um dos {len(t)} estilos e responda no Claude com o número. Mandou vídeo gravado? O estilo entra em motion no meio da sua fala. Mandou só o texto? Sai um vídeo 100% motion. Depois vem o formato. O Claude edita o vídeo no seu computador.</p>
 <div class="steps"><span><b>1</b> estilo</span><span><b>2</b> formato</span><span><b>3</b> música e ritmo</span><span><b>4</b> envie o vídeo</span><span><b>5</b> receba o MP4</span></div></header>
 <h2>1 · Estilos</h2><p>Amostras sem som. O boneco <b>VOCÊ</b> mostra onde você aparece quando manda o vídeo gravado.</p>
 <div class="grid">{cards}</div>

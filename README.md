@@ -19,7 +19,7 @@ Depois escreva no Claude: **"instale o Constancy Editor"**. Ele roda o instalado
 
 ## Como usar
 Digite **/editor-magnetico** e mande junto o seu vídeo ou a copy. Depois siga as escolhas:
-1. **Estilo**: o Claude abre a galeria com os 16 exemplos. Responda o número (1 a 16) **ou arraste um vídeo de referência** (ou cole o link) e ele destrincha quadro a quadro para editar no mesmo estilo. Mandou vídeo gravado (ex.: corte de podcast)? O estilo entra em motion no meio da sua fala. Mandou só o texto? Sai um vídeo 100% motion.
+1. **Estilo**: o Claude abre a galeria com os 17 exemplos. Responda o número (1 a 17) **ou arraste um vídeo de referência** (ou cole o link) e ele destrincha quadro a quadro para editar no mesmo estilo. Mandou vídeo gravado (ex.: corte de podcast)? O estilo entra em motion no meio da sua fala. Mandou só o texto? Sai um vídeo 100% motion.
 2. **Formato**: você não precisa escolher. O Claude entende pelo seu vídeo qual dos 8 formatos da Copy Magnética encaixa (Dica de valor, Dor e solução, React, Comparativo, Trend com texto, Lista e ranking, Storytelling narrado ou Conexão real) e avisa. Se quiser outro, é só pedir.
 3. **Edição**: sua música (ou sem música), ritmo dinâmico ou minimalista, palavra do CTA.
 4. **Vídeo**: arraste o arquivo para o chat (ou coloque em `Constancy-Videos/videos-brutos`). Ainda não gravou? O Claude cria o roteiro e a lista de takes pelo método.

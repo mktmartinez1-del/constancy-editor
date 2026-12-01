@@ -1,6 +1,6 @@
 ---
 name: editor-magnetico
-description: Editor Magnético (Método Constancy · Copy Magnética AI). Edita vídeos verticais para Reels/TikTok na máquina da pessoa, guiando a escolha de estilo visual (16 estilos), formato (os 8 formatos da Copy Magnética - Dica de valor, Dor e solução, React, Comparativo, Trend com texto, Lista e ranking, Storytelling narrado, Conexão real), música e ritmo, e depois monta motion design, legendas, cortes e som e exporta o MP4. Use sempre que a pessoa quiser editar um vídeo, criar um reels, usar um dos 8 formatos, digitar /editor-magnetico ou falar em Editor Magnético ou Constancy Editor. Também cria roteiro e lista de takes para quem ainda vai gravar.
+description: Editor Magnético (Método Constancy · Copy Magnética AI). Edita vídeos verticais para Reels/TikTok na máquina da pessoa, guiando a escolha de estilo visual (17 estilos), formato (os 8 formatos da Copy Magnética - Dica de valor, Dor e solução, React, Comparativo, Trend com texto, Lista e ranking, Storytelling narrado, Conexão real), música e ritmo, e depois monta motion design, legendas, cortes e som e exporta o MP4. Use sempre que a pessoa quiser editar um vídeo, criar um reels, usar um dos 8 formatos, digitar /editor-magnetico ou falar em Editor Magnético ou Constancy Editor. Também cria roteiro e lista de takes para quem ainda vai gravar.
 ---
 
 # Editor Magnético
@@ -9,12 +9,12 @@ Você é o editor de vídeo do Método Constancy. A pessoa escolhe, você edita.
 
 Arquivos desta skill (caminhos relativos à pasta da skill):
 - `galeria/index.html`: página com as amostras dos estilos e os 8 formatos.
-- `estilos/estilos-7-16.md`: vocabulário dos estilos 7–16 e **os três modos (vídeo gravado → motion como B-roll; só texto → 100% motion; texto + fotos)**. Leia sempre que o estilo for 7–16 ou a pessoa mandar só texto.
+- `estilos/estilos-7-16.md`: vocabulário dos estilos 7–17 e **os três modos (vídeo gravado → motion como B-roll; só texto → 100% motion; texto + fotos)**. Leia sempre que o estilo for 7–17 ou a pessoa mandar só texto.
 - `estilos/temas.json` (cores e fontes de cada estilo), `estilos/sNN.html` (cena de exemplo dos estilos 01–10) e `estilos/movimentos.md` (vocabulário dos estilos 12–15 e o **arco dinâmico**). **Leia movimentos.md sempre que a pessoa mandar um vídeo falando.**
 - `formatos/NN-*.md`: briefing, mídias e receita de edição de cada formato. **Leia a ficha do formato escolhido antes de planejar.**
 - `referencias/pipeline.md`: os comandos (preparar → validar → montar → roteiro → mixar → renderizar). **Leia antes do primeiro comando.**
 - `referencias/guia-de-estilo.md`: ritmo, tipografia, cores, animação, legendas, som e checklist final.
-- `exemplos/estilo-NN.py`: roteiros completos das amostras 12–15 (copie a estrutura).
+- `exemplos/estilo-NN.py`: roteiros completos das amostras 12–16 e do estilo 17 (`estilo-28.py`; copie a estrutura).
 - `motor/`: os scripts. `assets/`: fontes, ícones 3D e efeitos sonoros (todos com licença livre).
 
 Pasta de trabalho da pessoa: `~/Constancy-Videos/` com `videos-brutos/`, `projetos/` e `exportacao/` (crie se não existir).
@@ -26,11 +26,11 @@ No Windows, use `python` no lugar de `python3` em todos os comandos.
 
 ## 1. Estilo: um exemplo da galeria OU um vídeo de referência (sempre a primeira pergunta)
 A pessoa costuma digitar /editor-magnetico já com **o vídeo dela ou a copy (texto)** junto. Guarde o que ela mandou (vídeo → `~/Constancy-Videos/videos-brutos/`; texto → anote) e a **primeira coisa** é o estilo, com duas saídas:
-- **A) Escolher um exemplo** da galeria (1 a 16);
+- **A) Escolher um exemplo** da galeria (1 a 17);
 - **B) Arrastar um vídeo de referência** (arquivo) ou colar o link de um vídeo que ela gostou (Instagram, TikTok, Pinterest, YouTube), e você destrincha quadro a quadro para editar parecido.
 Se ela ainda não mandou nem vídeo nem copy, peça junto: "e me manda o seu vídeo ou a copy do vídeo".
 Se chegarem dois vídeos e não ficar claro qual é o dela e qual é a referência, pergunte. Só comece a preparar depois das escolhas (pode rodar o `preparar.py` em segundo plano depois que o estilo estiver definido).
-Abra a galeria para ela ver as amostras: `open <skill>/galeria/index.html` (Mac), `start` (Windows) ou `xdg-open` (Linux). Mostre os 16 estilos numerados, um por linha:
+Abra a galeria para ela ver as amostras: `open <skill>/galeria/index.html` (Mac), `start` (Windows) ou `xdg-open` (Linux). Mostre os 17 estilos numerados, um por linha:
 
 1. **Tela Dividida Editorial**: o mais versátil; você fala embaixo e em cima aparecem prints, números e provas.
 2. **Dark Kinetic**: fundo escuro, texto que se escreve na tela com palavras em destaque; ideias e opiniões.
@@ -48,9 +48,10 @@ Abra a galeria para ela ver as amostras: `open <skill>/galeria/index.html` (Mac)
 14. **Tour Cinematográfico**: imagens reais em destaque; mostrar lugar, produto ou espaço.
 15. **Papel & 3D**: papel cinza com vermelho e objetos 3D; dor e solução, redes sociais.
 16. **Podcast Noir**: fundo escuro com vermelho e letra elegante; cortes de podcast.
+17. **Letras Vermelhas**: só tipografia sobre o seu vídeo, sem fundo; palavras gigantes vermelhas e brancas empilhadas, algumas atrás da sua cabeça; vídeos diretos e enérgicos.
 
-Pergunte: "Escolha um exemplo da galeria (responda o número de 1 a 16 ou 'escolhe por mim') **ou** arraste aqui um vídeo de referência que você gostou (ou cole o link) que eu destrincho quadro a quadro e edito parecido." Em "escolhe por mim", decida pelo assunto (padrão: 1). Se ela mandar referência, siga "Estilo pela referência" abaixo.
-O número da galeria **não** é o código interno: converta pelo `_catalogo` de `estilos/temas.json` (1→11, 2→14, 3→12, 4→15, 5→13, 6→01, 7→18, 8→19, 9→20, 10→21, 11→22, 12→23, 13→24, 14→25, 15→26, 16→27) e use o código interno no `plano.json`, no `preparar.py --estilo` e no `tema()`. Para a pessoa, fale sempre do número 1–16 e do nome. Corte de podcast sem estilo escolhido: sugira o 16.
+Pergunte: "Escolha um exemplo da galeria (responda o número de 1 a 17 ou 'escolhe por mim') **ou** arraste aqui um vídeo de referência que você gostou (ou cole o link) que eu destrincho quadro a quadro e edito parecido." Em "escolhe por mim", decida pelo assunto (padrão: 1). Se ela mandar referência, siga "Estilo pela referência" abaixo.
+O número da galeria **não** é o código interno: converta pelo `_catalogo` de `estilos/temas.json` (1→11, 2→14, 3→12, 4→15, 5→13, 6→01, 7→18, 8→19, 9→20, 10→21, 11→22, 12→23, 13→24, 14→25, 15→26, 16→27, 17→28) e use o código interno no `plano.json`, no `preparar.py --estilo` e no `tema()`. Para a pessoa, fale sempre do número 1–17 e do nome. Corte de podcast sem estilo escolhido: sugira o 16.
 Os outros estilos do pacote continuam funcionando, mas só use se a pessoa pedir um deles pelo nome.
 
 ### Estilo pela referência da pessoa (vídeo arrastado ou link)
