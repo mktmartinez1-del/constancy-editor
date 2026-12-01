@@ -10,6 +10,7 @@ python3 M/preparar.py P principal=/caminho/video.mov [fonte=...] [a=... b=...] -
 - Converte para SDR 1080×1920 30 fps (HDR do iPhone: zscale ou `avconvert` no Mac), extrai áudio, transcreve (Parakeet; cai para Whisper large-v3), detecta cortes de cena.
 - Imprime a transcrição com tempos. **Leia inteira** antes de planejar.
 - Cria `P/roteiro.py` a partir do modelo.
+- Filtro de cor (opcional): `--filtro verao-brilhante` aplica `assets/filtros/verao-brilhante.cube` no vídeo da pessoa (só no vídeo, nunca no motion). `--filtro nenhum` desliga. Sem `--filtro`, vale o `"filtro"` de `~/Constancy-Videos/preferencias.json` (ex.: `{"filtro": "verao-brilhante"}`), para quem quer o mesmo visual em todo vídeo. Recortes (`recortar.py`) saem do vídeo já filtrado.
 
 ## 2. Validar
 Escreva `P/plano.json`: `{"formato":"03","estilo":"11","musica":"/caminho/ou nenhuma","cta":"NEUSA","ritmo":"dinamico|minimalista","titulo":"..."}` e rode `python3 M/validar.py P`. Se faltar mídia, peça **pelo nome do take** antes de seguir.

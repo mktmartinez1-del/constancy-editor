@@ -102,6 +102,7 @@ Use perguntas de múltipla escolha (AskUserQuestion), em no máximo dois blocos.
 - **Ritmo do motion:** "Dinâmico (muito motion, efeitos e textos)" · "Minimalista (poucos textos, mais limpo)".
 - **Entrada:** "Já gravei o vídeo" · "Ainda vou gravar (quero o roteiro)".
 - **CTA:** qual palavra o público deve comentar (ou "sem CTA").
+- **Filtro de cor** (só se a pessoa pedir um filtro ou look, ou se já existir `~/Constancy-Videos/preferencias.json`): "Verão brilhante (mais luz e cores quentes, pele natural)" · "Sem filtro". Vai no `preparar.py --filtro` (ver `pipeline.md`); se ela quiser em todos os vídeos, grave em `preferencias.json`.
 Se a pessoa disser "pode ir avançando", use: cortes dinâmicos, velocidade 1.1x, todas as opções de atenção, motion dinâmico, sem música (a não ser que mande uma), CTA = o que ela falar no vídeo.
 
 ## 4a. Ainda vai gravar → roteiro (método Copy Magnética)

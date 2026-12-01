@@ -2,10 +2,12 @@
 """Cria (ou atualiza) um projeto e prepara as mídias.
 
 Uso:
-  python3 preparar.py <pasta-do-projeto> papel=/caminho/arquivo.mov [papel2=/outro.mp4 ...] [--estilo 11] [--sem-transcricao papel]
+  python3 preparar.py <pasta-do-projeto> papel=/caminho/arquivo.mov [papel2=/outro.mp4 ...] [--estilo 11] [--sem-transcricao papel] [--filtro verao-brilhante|nenhum]
 
 Para cada mídia: converte para SDR 1080p 30 fps (iPhone HDR incluído), extrai o áudio,
-transcreve a fala (palavra a palavra) e detecta cortes de cena. Grava assets/midias.json
+transcreve a fala (palavra a palavra) e detecta cortes de cena.
+Filtro de cor (opcional): --filtro <nome em assets/filtros ou caminho .cube>. Sem --filtro, usa o "filtro"
+de ~/Constancy-Videos/preferencias.json, se existir (ex.: {"filtro": "verao-brilhante"}). Grava assets/midias.json
 e imprime a transcrição com tempos, para o Claude planejar a edição.
 Papéis comuns: principal, fonte (React), a / b (Comparativo), locucao, take1, take2, apoio1...
 """
@@ -49,7 +51,19 @@ def tem_filtro(nome):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True)
     return f" {nome} " in r.stdout
 
-def proxy(src, dst, info, tmp):
+def caminho_filtro(nome):
+    if not nome or nome == "nenhum": return None
+    f = nome if nome.endswith(".cube") else os.path.join(SKILL, "assets", "filtros", f"{nome}.cube")
+    f = os.path.expanduser(f)
+    if not os.path.exists(f): raise SystemExit(f"Filtro não encontrado: {f}")
+    return f
+
+def filtro_padrao():
+    pf = os.path.expanduser("~/Constancy-Videos/preferencias.json")
+    try: return json.load(open(pf)).get("filtro")
+    except Exception: return None
+
+def proxy(src, dst, info, tmp, lut=None):
     """Vídeo SDR, 30 fps, preenchendo 1080x1920 se for vertical (horizontal mantém e o Claude decide o enquadramento)."""
     vertical = info["altura"] >= info["largura"]
     esc = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920" if vertical else "scale=1920:-2"
@@ -73,7 +87,8 @@ def proxy(src, dst, info, tmp):
                 entrada = src
         else:
             print("  aviso: vídeo HDR e este FFmpeg não tem zscale; as cores podem ficar lavadas.")
-    vf = ",".join(pre + [esc, "fps=30", "format=yuv420p"])
+    cor = [f"lut3d=file='{lut.replace(chr(92), '/').replace(':', chr(92) + ':')}'"] if lut else []
+    vf = ",".join(pre + [esc] + cor + ["fps=30", "format=yuv420p"])
     sh(["ffmpeg", "-v", "error", "-y", "-i", entrada, "-vf", vf, "-c:v", "libx264", "-crf", "16", "-preset", "fast",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", dst])
 
@@ -127,6 +142,11 @@ def main():
     estilo = "11"
     if "--estilo" in a:
         i = a.index("--estilo"); estilo = a[i + 1]; del a[i:i + 2]
+    filtro = filtro_padrao()
+    if "--filtro" in a:
+        i = a.index("--filtro"); filtro = a[i + 1]; del a[i:i + 2]
+    lut = caminho_filtro(filtro)
+    if lut: print(f"filtro de cor: {os.path.basename(lut)}")
     sem = set()
     while "--sem-transcricao" in a:
         i = a.index("--sem-transcricao"); sem.add(a[i + 1]); del a[i:i + 2]
@@ -142,7 +162,8 @@ def main():
         print(f"\n■ {papel}: {os.path.basename(src)} · {info['duracao']:.1f}s" + (f" · {info['largura']}x{info['altura']}{' · HDR' if info.get('hdr') else ''}" if info["tem_video"] else " · só áudio"))
         if info["tem_video"]:
             dst = os.path.join(pasta, "assets", "video", f"{papel}.mp4")
-            proxy(src, dst, info, tmp); info["proxy"] = os.path.relpath(dst, pasta)
+            proxy(src, dst, info, tmp, lut); info["proxy"] = os.path.relpath(dst, pasta)
+            if lut: info["filtro"] = os.path.basename(lut)
             info["cortes_de_cena"] = cortes(dst)
             if info["cortes_de_cena"]: print(f"  cortes de cena em: {info['cortes_de_cena'][:30]}")
         if info["tem_audio"]:
